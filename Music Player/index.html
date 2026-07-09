@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wavelength — Music Player</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ===== PLAYER PANEL ===== -->
+  <section class="player-panel" aria-label="Now playing">
+
+    <div class="brand">
+      <span class="brand-mark">◒</span>
+      <span class="brand-name">Wavelength</span>
+    </div>
+
+    <div class="deck">
+      <div class="tonearm" id="tonearm">
+        <div class="tonearm-shaft"></div>
+        <div class="tonearm-head"></div>
+      </div>
+
+      <div class="turntable">
+        <div class="vinyl" id="vinyl">
+          <div class="vinyl-grooves"></div>
+          <div class="vinyl-label" id="vinylLabel">
+            <span id="labelInitials">SH</span>
+          </div>
+          <div class="vinyl-spindle"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="track-meta">
+      <h1 id="songTitle">Loading…</h1>
+      <p id="songArtist">—</p>
+    </div>
+
+    <div class="progress-row">
+      <span class="time" id="currentTime">0:00</span>
+      <div class="progress-track" id="progressTrack">
+        <div class="progress-fill" id="progressFill"></div>
+        <div class="progress-handle" id="progressHandle"></div>
+      </div>
+      <span class="time" id="durationTime">0:00</span>
+    </div>
+
+    <div class="controls-row">
+      <button class="ctrl-btn mode-btn" id="shuffleBtn" title="Shuffle" aria-label="Toggle shuffle">
+        <svg viewBox="0 0 24 24"><path d="M16 3h5v5"/><path d="M4 20L21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg>
+      </button>
+
+      <button class="ctrl-btn" id="prevBtn" title="Previous" aria-label="Previous track">
+        <svg viewBox="0 0 24 24"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="19" x2="5" y2="5"/></svg>
+      </button>
+
+      <button class="ctrl-btn play-btn" id="playBtn" title="Play" aria-label="Play or pause">
+        <svg id="playIcon" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+        <svg id="pauseIcon" viewBox="0 0 24 24" style="display:none"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+      </button>
+
+      <button class="ctrl-btn" id="nextBtn" title="Next" aria-label="Next track">
+        <svg viewBox="0 0 24 24"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg>
+      </button>
+
+      <button class="ctrl-btn mode-btn" id="repeatBtn" title="Repeat" aria-label="Toggle repeat">
+        <svg viewBox="0 0 24 24"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+      </button>
+    </div>
+
+    <div class="volume-row">
+      <button class="vol-icon" id="muteBtn" aria-label="Mute or unmute">
+        <svg id="volLoud" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+        <svg id="volMute" viewBox="0 0 24 24" style="display:none"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+      </button>
+      <input type="range" id="volumeSlider" class="volume-slider" min="0" max="100" value="70" aria-label="Volume">
+    </div>
+
+    <label class="autoplay-toggle">
+      <input type="checkbox" id="autoplayCheck" checked>
+      <span class="switch"></span>
+      <span class="switch-label">Autoplay next track</span>
+    </label>
+
+  </section>
+
+  <!-- ===== PLAYLIST PANEL ===== -->
+  <section class="playlist-panel" aria-label="Playlist">
+    <div class="playlist-header">
+      <div>
+        <h2>Late Night Session</h2>
+        <p id="playlistCount">0 tracks</p>
+      </div>
+      <div class="eq-idle" id="eqIcon">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+
+    <ul class="playlist" id="playlist"></ul>
+  </section>
+
+</div>
+
+<audio id="audio" preload="metadata"></audio>
+
+<script src="script.js"></script>
+</body>
+</html>

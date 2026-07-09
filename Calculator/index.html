@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reckon — Calculator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="rig">
+  <div class="brandbar">
+    <div class="brand">reckon<span>·</span>01</div>
+    <div class="model">MODEL RK-410</div>
+  </div>
+
+  <div class="calc">
+    <div class="screw tl"></div>
+    <div class="screw tr"></div>
+    <div class="screw bl"></div>
+    <div class="screw br"></div>
+
+    <div class="display">
+      <div class="display-top">
+        <div class="expr" id="expr">&nbsp;</div>
+        <div class="badge" id="opBadge">READY</div>
+      </div>
+      <div class="result-row">
+        <div class="result" id="result">0</div>
+      </div>
+    </div>
+
+    <div class="pad" id="pad">
+      <button class="key fn" data-action="clear">AC</button>
+      <button class="key fn" data-action="backspace">⌫</button>
+      <button class="key fn" data-action="percent">%</button>
+      <button class="key op" data-action="op" data-op="÷">÷</button>
+
+      <button class="key" data-action="num" data-num="7">7</button>
+      <button class="key" data-action="num" data-num="8">8</button>
+      <button class="key" data-action="num" data-num="9">9</button>
+      <button class="key op" data-action="op" data-op="×">×</button>
+
+      <button class="key" data-action="num" data-num="4">4</button>
+      <button class="key" data-action="num" data-num="5">5</button>
+      <button class="key" data-action="num" data-num="6">6</button>
+      <button class="key op" data-action="op" data-op="−">−</button>
+
+      <button class="key" data-action="num" data-num="1">1</button>
+      <button class="key" data-action="num" data-num="2">2</button>
+      <button class="key" data-action="num" data-num="3">3</button>
+      <button class="key op" data-action="op" data-op="+">+</button>
+
+      <button class="key zero" data-action="num" data-num="0">0</button>
+      <button class="key" data-action="decimal">.</button>
+      <button class="key eq" data-action="equals">=</button>
+    </div>
+  </div>
+
+  <div class="footline">Keyboard enabled — numbers · + − * / · enter · esc · backspace</div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
